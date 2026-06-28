@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "fgUQej9/zN0=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\PC\\OneDrive\\Masaüstü\\Bot_Lazim_Olacak\\AOR King_bot\\AORKing.App\\DOC_Project.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\PC\\.nuget\\packages\\system.codedom\\6.0.0\\system.codedom.6.0.0.nupkg.sha512",
+    "C:\\Users\\PC\\.nuget\\packages\\system.management\\6.0.0\\system.management.6.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

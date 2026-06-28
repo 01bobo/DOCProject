@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>DOC_Project</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace></RootNamespace>
+    <!-- WinForms Form1.resources içindeki gömülü görseller BinaryFormatter ile serialize edilmiş;
+         .NET 6+ bunu varsayılan kapatıyor. net6'da güvenle yeniden etkinleştiriyoruz. -->
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="6.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Orijinal DLL'den çıkarılan ham .resources (ILSpy'ın bozuk .resx round-trip'i yerine).
+         Manifest adları, ComponentResourceManager/ResourceManager'ın aradığıyla birebir. -->
+    <EmbeddedResource Include="KOXP\Form1.resources" LogicalName="KOXP.Form1.resources" />
+    <EmbeddedResource Include="chrome.Properties\Resources.resources" LogicalName="chrome.Properties.Resources.resources" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="costura.costura.dll.compressed" LogicalName="costura.costura.dll.compressed" />
+    <EmbeddedResource Include="costura.costura.pdb.compressed" LogicalName="costura.costura.pdb.compressed" />
+    <EmbeddedResource Include="costura.system.codedom.dll.compressed" LogicalName="costura.system.codedom.dll.compressed" />
+    <EmbeddedResource Include="costura.system.management.dll.compressed" LogicalName="costura.system.management.dll.compressed" />
+    <EmbeddedResource Include="costura.metadata" LogicalName="costura.metadata" />
+  </ItemGroup>
+</Project>

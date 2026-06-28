@@ -1,0 +1,525 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOC_Project v0.1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar cyber-box">
+            <div class="logo-area">
+                <i class="fa-solid fa-crown logo-icon glitch-text" data-text="DOC_Project"></i>
+                <h2 class="glitch-text" data-text="DOC_Project v0.1">DOC_Project v0.1</h2>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#" class="nav-item active" data-tab="inject">
+                    <i class="fa-solid fa-plug"></i> [00] OYUNA BAĞLANTI
+                </a>
+                <a href="#" class="nav-item" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-radar"></i> [01] ANA PANEL
+                </a>
+                <a href="#" class="nav-item" data-tab="general">
+                    <i class="fa-solid fa-sliders"></i> [02] GENEL AYARLAR
+                </a>
+                <a href="#" class="nav-item" data-tab="combat">
+                    <i class="fa-solid fa-crosshairs"></i> [03] ATAK
+                </a>
+                <a href="#" class="nav-item" data-tab="protection">
+                    <i class="fa-solid fa-shield-virus"></i> [04] POT AYARLARI
+                </a>
+                <a href="#" class="nav-item" data-tab="route">
+                    <i class="fa-solid fa-route"></i> [05] TEDARİK & ROTA
+                </a>
+                <a href="#" class="nav-item" data-tab="party">
+                    <i class="fa-solid fa-users"></i> [06] PARTİ & DESTEK
+                </a>
+                <a href="#" class="nav-item" data-tab="anvil">
+                    <i class="fa-solid fa-hammer"></i> [07] MAGIC ANVIL
+                </a>
+                <a href="#" class="nav-item" data-tab="network">
+                    <i class="fa-solid fa-satellite-dish"></i> [08] AĞ & GÜVENLİK
+                </a>
+                <a href="#" class="nav-item" data-tab="inventory">
+                    <i class="fa-solid fa-box-open"></i> [09] ENVANTER & İTEM
+                </a>
+                <a href="#" class="nav-item" data-tab="jobs">
+                    <i class="fa-solid fa-pickaxe"></i> [10] MADEN / FISH
+                </a>
+                <a href="#" class="nav-item" data-tab="pointerscanner">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> [11] POINTER SCANNER
+                </a>
+            </nav>
+
+            <div class="status-indicator">
+                <div class="pulse-ring"></div>
+                <span id="connection-status">SİSTEM: ÇEVRİMİÇİ</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content-area">
+            <header class="top-header">
+                <h1 class="glitch-text" id="page-title" data-text="OYUNA BAĞLANTI">OYUNA BAĞLANTI</h1>
+                <div class="user-profile cyber-border">
+                    <span>KARAKTER ADI: <strong id="char-name" class="neon-text">BİLİNMİYOR</strong></span>
+                </div>
+            </header>
+
+            <!-- Tab: Inject -->
+            <section id="tab-inject" class="tab-content active">
+                <div class="cyber-card">
+                    <h3 class="cyber-heading">KNIGHT ONLINE İSTEMCİ SEÇİMİ</h3>
+                    <div class="form-group">
+                        <label>AÇIK PENCERELER</label>
+                        <div class="select-wrapper">
+                            <select id="txtWindowsName" class="cyber-input" data-type="select">
+                                <option>Arama yapılıyor...</option>
+                            </select>
+                            <button id="btn-refresh-windows" class="cyber-btn-small"><i class="fa-solid fa-rotate-right"></i></button>
+                        </div>
+                    </div>
+                    <button id="btnInject" class="cyber-btn primary-btn control-btn">
+                        <span class="btn-content">OYUNA BAĞLAN (INJECT)</span>
+                        <span class="btn-glitch"></span>
+                    </button>
+                    <div id="inject-status" class="terminal-text mt-2 mb-2">BEKLENİYOR...</div>
+                </div>
+
+                <div class="cyber-card mt-2">
+                    <h3 class="cyber-heading">DİNAMİK POINTER VE OFFSET YAPILANDIRMASI</h3>
+                    <p class="terminal-text mb-2" style="color: var(--cyber-yellow); font-size: 11px;">* Değişiklikler anında uygulanır ve kalıcı olarak (pointers.json) kaydedilir. Lütfen sadece HEX (örn: F3E860) formatında giriş yapın.</p>
+                    
+                    <div class="settings-grid mb-2" id="pointers-container" style="max-height: 350px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; border: 1px solid var(--cyber-blue); background: #050a0f;">
+                        <!-- JS tarafından doldurulacak -->
+                        <div class="terminal-text" style="color: var(--neon-blue);">Yükleniyor...</div>
+                    </div>
+                    
+                    <button class="cyber-btn primary-btn control-btn" id="btnSavePointers"><span class="btn-content">ADRESLERİ GÜNCELLE VE KAYDET</span></button>
+                </div>
+            </section>
+
+            <!-- Tab: Dashboard -->
+            <section id="tab-dashboard" class="tab-content">
+                <div class="dashboard-grid">
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">KARAKTER DURUMU</h3>
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span>CAN (HP)</span>
+                                <span id="hp-text" class="neon-red">0</span>
+                            </div>
+                            <div class="progress-bar cyber-bar hp-bar">
+                                <div class="progress-fill" id="hp-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-label">
+                                <span>MANA (MP)</span>
+                                <span id="mp-text" class="neon-blue">0</span>
+                            </div>
+                            <div class="progress-bar cyber-bar mp-bar">
+                                <div class="progress-fill" id="mp-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">LOKASYON & HEDEF</h3>
+                        <ul class="info-list terminal-text">
+                            <li><i class="fa-solid fa-location-crosshairs neon-text"></i> KOORDİNAT: [<span id="loc-x">0</span>, <span id="loc-y">0</span>]</li>
+                            <li><i class="fa-solid fa-radar neon-red"></i> KİLİTLİ HEDEF: <span id="target-name">YOK</span></li>
+                            <li><i class="fa-solid fa-heart" style="color: #ff3366;"></i> HEDEF HP: <span id="target-hp-text" style="color: #ff3366;">0 / 0</span></li>
+                            <li><i class="fa-solid fa-skull" style="color: #ffcc00;"></i> KESİLEN MOB: <span id="kill-count" style="color: #ffcc00;">0</span></li>
+                            <li><i class="fa-solid fa-clock neon-yellow"></i> UPTIME: <span id="up-time">00:00:00</span></li>
+                            <li><i class="fa-solid fa-coins" style="color: gold;"></i> MEVCUT COIN: <span id="coin-amount" style="color: gold; font-weight: bold;">0</span></li>
+                        </ul>
+                    </div>
+                    <div class="cyber-card mt-2">
+                        <h3 class="cyber-heading" style="color: var(--cyber-yellow);"><i class="fa-solid fa-network-wired"></i> MULTI-CLIENT KONTROLCÜSÜ</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Bu butonlar arka plandaki tüm açık DOC_Project botlarına (diğer pencerelere) anında sinyal gönderir.</p>
+                        <div class="form-group">
+                            <label class="cyber-checkbox mt-2" style="width: 100%;"><input type="checkbox" id="chkAutoTrain" class="control-val"><span class="checkmark"></span> OTO TREN (SÜREKLİ BENİ TAKİP ET)</label>
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+                            <button class="cyber-btn-small" style="border-color: var(--cyber-green); color: var(--cyber-green);" onclick="window.broadcastCmd('start_attack')"><i class="fa-solid fa-play"></i> TÜMÜ: ATAK BAŞLAT</button>
+                            <button class="cyber-btn-small" style="border-color: var(--cyber-red); color: var(--cyber-red);" onclick="window.broadcastCmd('stop_attack')"><i class="fa-solid fa-stop"></i> TÜMÜ: ATAK DURDUR</button>
+                            <button class="cyber-btn-small" style="border-color: var(--cyber-blue); color: var(--cyber-blue);" onclick="window.broadcastCmd('town')"><i class="fa-solid fa-house"></i> TÜMÜ: TOWN AT</button>
+                            <button class="cyber-btn-small" style="border-color: #ff9900; color: #ff9900;" onclick="window.broadcastFocus()"><i class="fa-solid fa-crosshairs"></i> TÜMÜ: HEDEFİME DAL</button>
+                            <button class="cyber-btn-small" style="border-color: #ff0000; color: #ff0000; font-weight: bold;" onclick="window.broadcastCmd('dc')"><i class="fa-solid fa-skull"></i> TÜMÜ: OYUNDAN ÇIK (DC)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: General Settings -->
+            <section id="tab-general" class="tab-content">
+                <div class="cyber-card">
+                    <h3 class="cyber-heading">GENEL AYARLAR</h3>
+                    <div class="settings-grid">
+                        <label class="cyber-checkbox"><input type="checkbox" id="chkLoot" class="control-val"><span class="checkmark"></span> OTO KUTU (OREADS)</label>
+                        <label class="cyber-checkbox"><input type="checkbox" id="chkTopMost"><span class="checkmark"></span> HER ZAMAN ÜSTTE TUT</label>
+                        <label class="cyber-checkbox disabled" style="opacity: 0.5;"><input type="checkbox" id="chkWh" class="control-val" disabled><span class="checkmark"></span> DUVARDAN GEÇ (WH)</label>
+                        <label class="cyber-checkbox disabled" style="opacity: 0.5;"><input type="checkbox" id="chkDc" class="control-val" disabled><span class="checkmark"></span> OTO DC</label>
+                        <label class="cyber-checkbox disabled" style="opacity: 0.5;"><input type="checkbox" id="chkAutoReturn" class="control-val" disabled><span class="checkmark"></span> OTO ÖLÜM DÖNÜŞÜ (SLOTA DÖN)</label>
+                    </div>
+                    <div class="mt-2">
+                        <button class="cyber-btn control-btn" id="btnTown"><span class="btn-content">TOWN AT</span></button>
+                    </div>
+                </div>
+                
+                <div class="cyber-card mt-2">
+                    <h3 class="cyber-heading">FREE SC (ÜCRETSİZ SCROLL)</h3>
+                    <div class="settings-grid mb-2">
+                        <div class="form-group">
+                            <label>SCROLL SEÇİMİ</label>
+                            <select id="cmbFreeSc" class="cyber-input control-val">
+                                <option value="492027">492027</option>
+                                <option value="491063">491063</option>
+                                <option value="492023">492023</option>
+                                <option value="500066">500066</option>
+                                <option value="500332">500332</option>
+                                <option value="492033">492033</option>
+                                <option value="492024">492024</option>
+                                <option value="510544">510544</option>
+                                <option value="500342">500342</option>
+                                <option value="500343">500343</option>
+                                <option value="500271">500271</option>
+                                <option value="7EA107">7EA107</option>
+                                <option value="500095">500095</option>
+                                <option value="500096">500096</option>
+                                <option value="500125">500125</option>
+                                <option value="500093">500093</option>
+                                <option value="500094">500094</option>
+                                <option value="500287">500287</option>
+                                <option value="500545">500545</option>
+                                <option value="490076">490076</option>
+                                <option value="490084">490084</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="cyber-btn primary-btn control-btn" id="cmdFreeScBas"><span class="btn-content">SC BAS</span></button>
+                </div>
+            </section>
+
+            <!-- Tab: Combat (Atak) -->
+            <section id="tab-combat" class="tab-content">
+                <div class="dashboard-grid">
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">ATAK AYARLARI</h3>
+                        <div class="settings-grid mb-2">
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkAutoZ" class="control-val"><span class="checkmark"></span> OTO Z</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkRunToTarget" class="control-val"><span class="checkmark"></span> MOB'A KOŞ</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkBackToCenter" class="control-val"><span class="checkmark"></span> MERKEZE DÖN</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkPk" class="control-val"><span class="checkmark"></span> PK MODU</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkSlideAttack" class="control-val" checked><span class="checkmark"></span> YÜRÜRKEN VUR (SLIDE)</label>
+                        </div>
+                        <div class="form-group">
+                            <label>ATAK MESAFESİ (RANGE)</label>
+                            <input type="number" id="txtAttackRange" class="cyber-input control-val" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label>HEDEF SEÇİM MESAFESİ</label>
+                            <input type="number" id="txtTarSelRange" class="cyber-input control-val" value="50">
+                        </div>
+                        <div class="form-group">
+                            <label>ATAK GECİKMESİ (MS)</label>
+                            <input type="number" id="txtDelay" class="cyber-input control-val" value="1000">
+                        </div>
+                        <button class="cyber-btn primary-btn control-btn" id="btnStartAttack"><span class="btn-content">ATAK BAŞLAT / DURDUR</span></button>
+                    </div>
+
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">MOB SEÇİMİ</h3>
+                        <div class="mb-2">
+                            <button class="cyber-btn-small control-btn" id="btnAddNearby">ETRAFTAKİLERİ BUL</button>
+                            <button class="cyber-btn-small control-btn" id="btnAdd">MEVCUT HEDEFİ EKLE</button>
+                            <button class="cyber-btn-small control-btn" id="btnClear">TEMİZLE</button>
+                            <button class="cyber-btn-small" id="btnRefreshMobs"><i class="fa-solid fa-rotate"></i> Yenile</button>
+                        </div>
+                        <div class="cyber-list-container" id="lstSlot-container"></div>
+                    </div>
+
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">SKILL (YETENEK) LİSTESİ</h3>
+                        <button class="cyber-btn-small mb-2" id="btnRefreshSkills"><i class="fa-solid fa-rotate"></i> Yenile</button>
+                        <div class="cyber-list-container" id="lstSkills-container"></div>
+                    </div>
+                    
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">SÜRELİ SKILL (TIMED SKILL)</h3>
+                        <div class="cyber-list-container" id="lstTimedSkills-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Protection (Pot Ayarları) -->
+            <section id="tab-protection" class="tab-content">
+                <div class="cyber-card">
+                    <h3 class="cyber-heading">POT & HEAL AYARLARI</h3>
+                    <div class="settings-grid mb-2">
+                        <label class="cyber-checkbox"><input type="checkbox" id="chkPotHp" class="control-val"><span class="checkmark"></span> OTO HP POT</label>
+                        <div class="form-group"><label>% SINIRI</label><input type="number" id="txtPotHp" class="cyber-input control-val" value="70"></div>
+                        
+                        <label class="cyber-checkbox"><input type="checkbox" id="chkPotMp" class="control-val"><span class="checkmark"></span> OTO MP POT</label>
+                        <div class="form-group"><label>% SINIRI</label><input type="number" id="txtPotMp" class="cyber-input control-val" value="50"></div>
+                        
+                        <label class="cyber-checkbox"><input type="checkbox" id="chkMinorHeal" class="control-val"><span class="checkmark"></span> OTO MİNOR (ASAS)</label>
+                        <div class="form-group"><label>% SINIRI</label><input type="number" id="txtMinorHeal" class="cyber-input control-val" value="80"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Route (Tedarik & Rota) -->
+            <section id="tab-route" class="tab-content">
+                <div class="dashboard-grid">
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">TEDARİK AYARLARI</h3>
+                        <p class="terminal-text mb-2" style="color: var(--cyber-yellow); font-size: 11px;">* OTO TEDARİK yalnız Eslant / Ronark Land / Ardream bölgelerinde aktif edilebilir. Bot çöp satar, eşya tamir eder ve ok/kurt/kitap alır (Sundries NPC'sine gider).</p>
+                        <div class="settings-grid mb-2">
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkSupplyEnable" class="control-val"><span class="checkmark"></span> OTO TEDARİK (ANA ŞALTER)</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkRpr" class="control-val"><span class="checkmark"></span> OTO TAMİR (RPR)</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkSellAllItems" class="control-val"><span class="checkmark"></span> OTO SAT (ÇÖP SAT)</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkArrow" class="control-val"><span class="checkmark"></span> OK AL</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkWolf" class="control-val"><span class="checkmark"></span> KURT AL</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkBook" class="control-val"><span class="checkmark"></span> KİTAP AL</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkAutoBank" class="control-val"><span class="checkmark"></span> BANKAYA BIRAK (INN HOSTESS)</label>
+                        </div>
+                        <div class="settings-grid mb-2">
+                            <div class="form-group">
+                                <label>OK HEDEF STOK</label>
+                                <input type="number" id="txtArrow" class="cyber-input control-val" min="1" max="9998" placeholder="1 - 9998">
+                            </div>
+                            <div class="form-group">
+                                <label>KURT HEDEF STOK</label>
+                                <input type="number" id="txtWolf" class="cyber-input control-val" min="1" max="500" placeholder="1 - 500">
+                            </div>
+                            <div class="form-group">
+                                <label>KİTAP HEDEF STOK</label>
+                                <input type="number" id="txtBook" class="cyber-input control-val" min="1" max="1000" placeholder="1 - 1000">
+                            </div>
+                        </div>
+                        <div class="form-group mt-2 mb-2">
+                            <label>BANKAYA ATILACAK İTEM ID'LERİ (Virgül ile ayırın)</label>
+                            <input type="text" id="txtBankItems" class="cyber-input control-val" placeholder="Örn: 379021000, 379025000">
+                        </div>
+                    </div>
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">ROTA ÇİZİMİ</h3>
+                        <div class="mb-2">
+                            <button class="cyber-btn-small control-btn" id="btnAddRoute">KOORDİNAT EKLE</button>
+                            <button class="cyber-btn-small control-btn" id="btnDeleteRoute">SEÇİLİYİ SİL</button>
+                            <button class="cyber-btn-small control-btn" id="btnRouteSave">ROTA KAYDET</button>
+                            <button class="cyber-btn-small control-btn" id="btnRouteClear">TEMİZLE</button>
+                            <button class="cyber-btn-small" id="btnRefreshRoute"><i class="fa-solid fa-rotate"></i> Yenile</button>
+                        </div>
+                        <div class="cyber-list-container" id="lstRoute-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Party (Parti & Destek) -->
+            <section id="tab-party" class="tab-content">
+                <div class="dashboard-grid">
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">PARTİ AYARLARI</h3>
+                        <div class="settings-grid mb-2">
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkAutoParty" class="control-val"><span class="checkmark"></span> OTO PARTİ KABUL</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkSendParty" class="control-val"><span class="checkmark"></span> PARTİ GÖNDER</label>
+                            <label class="cyber-checkbox"><input type="checkbox" id="chkPartyCommander" class="control-val"><span class="checkmark"></span> PARTİ BAŞKANI</label>
+                        </div>
+                        <div class="cyber-list-container" id="lstParty-container"></div>
+                        <button class="cyber-btn-small mt-2" id="btnRefreshParty"><i class="fa-solid fa-rotate"></i> Yenile</button>
+                    </div>
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">PRIEST DESTEK</h3>
+                        <label class="cyber-checkbox mb-2"><input type="checkbox" id="chkPartyHeal" class="control-val"><span class="checkmark"></span> PARTİ HEAL AÇ</label>
+                        <div class="cyber-list-container" id="lstPriestPartiHeal-container"></div>
+                        <button class="cyber-btn-small mt-2" id="btnRefreshPriest"><i class="fa-solid fa-rotate"></i> Yenile</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Magic Anvil -->
+            <section id="tab-anvil" class="tab-content">
+                <div class="cyber-card" style="opacity: 0.5; pointer-events: none;">
+                    <h3 class="cyber-heading">MAGIC ANVIL (UPGRADE)</h3>
+                    <p class="terminal-text mb-2" style="color: var(--cyber-yellow); font-size: 11px;">* BOT BETA SÜRECİNDE OLDUĞUNDAN ANVIL ÖZELLİKLERİ DEVRE DIŞIDIR.</p>
+                    <div class="settings-grid mb-2">
+                        <div class="form-group">
+                            <label>UPGRADE SCROLL</label>
+                            <select id="cmbUpgSc" class="cyber-input control-val">
+                                <option value="BLESSED UPGRADE SCROLL">Blessed Upgrade Scroll</option>
+                                <option value="UPGRADE SCROLL">Upgrade Scroll (Low)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>GECİKME (MS)</label>
+                            <input type="number" id="txtUpgDelay" class="cyber-input control-val" value="1000">
+                        </div>
+                    </div>
+                    
+                    <h3 class="cyber-heading mt-2">OTONOM UPGRADE SİSTEMİ</h3>
+                    <label class="cyber-checkbox mb-1"><input type="checkbox" id="chkAutoUpgrade" class="control-val"><span class="checkmark"></span> OTO UPGRADE AKTİF</label>
+                    <div class="form-group mb-1">
+                        <label>Hedef İtem ID (Çantada olan)</label>
+                        <input type="number" id="txtUpgradeItemId" class="cyber-input control-val" placeholder="Örn: 111110001">
+                    </div>
+                    <div class="form-group mb-1">
+                        <label>Hedef Seviye (Kaça Kadar Basılsın?)</label>
+                        <input type="number" id="txtTargetGrade" class="cyber-input control-val" placeholder="Örn: 8">
+                    </div>
+                    
+                    <h3 class="cyber-heading mt-2">KIRDIRMA (GEM/FRAGMENT)</h3>
+                    <label class="cyber-checkbox"><input type="checkbox" id="chkGemBreak" class="control-val"><span class="checkmark"></span> OTO GEM/FRAGMENT KIRDIR</label>
+
+                    <button class="cyber-btn primary-btn control-btn mt-2" id="btnUpgrade"><span class="btn-content">TEKLİ UPGRADE BAŞLAT</span></button>
+                </div>
+            </section>
+
+            <!-- Tab: Network & Security -->
+            <section id="tab-network" class="tab-content">
+                <div class="dashboard-grid">
+                    <!-- TELEGRAM SETTINGS -->
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">TELEGRAM BİLDİRİMLERİ</h3>
+                        <label class="cyber-checkbox"><input type="checkbox" id="chkTelegramEnable" class="control-val"><span class="checkmark"></span> AKTİF ET (RADAR & PM)</label>
+                        <div class="form-group mt-2">
+                            <label>BOT TOKEN</label>
+                            <input type="text" id="txtTelegramToken" class="cyber-input control-val" placeholder="123456:ABC-DEF...">
+                        </div>
+                        <div class="form-group">
+                            <label>CHAT ID</label>
+                            <input type="text" id="txtTelegramChatId" class="cyber-input control-val" placeholder="123456789">
+                        </div>
+                        <button class="cyber-btn-small control-btn" id="btnSaveTelegram">AYARLARI KAYDET</button>
+                    </div>
+                    
+                    <!-- CUSTOM PACKET SENDER -->
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">ÖZEL PAKET GÖNDERİCİ</h3>
+                        <div class="form-group">
+                            <label>HEX PAKET KODU</label>
+                            <input type="text" id="txtCustomPacket" class="cyber-input control-val" placeholder="Örn: 3103...">
+                        </div>
+                        <button class="cyber-btn primary-btn control-btn" id="btnSendCustomPacket"><span class="btn-content">GÖNDER (INJECT)</span></button>
+                    </div>
+                    
+                    <!-- LIVE PACKET SNIFFER -->
+                    <div class="cyber-card" style="grid-column: 1 / -1;">
+                        <h3 class="cyber-heading">CANLI PAKET İZLEYİCİ (SNIFFER)</h3>
+                        <label class="cyber-checkbox mb-2"><input type="checkbox" id="chkSniff" class="control-val"><span class="checkmark"></span> PAKETLERİ DİNLE (Performansı düşürebilir)</label>
+                        <div class="terminal-container" id="sniffer-console" style="height: 200px; overflow-y: auto; background: #050a0f; border: 1px solid #00f3ff; padding: 10px; font-family: monospace; font-size: 12px; color: #00f3ff;">
+                            <!-- Sniffer logs will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Inventory & Items -->
+            <section id="tab-inventory" class="tab-content">
+                <div class="dashboard-grid">
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">OTOMATİK SİLAH DEĞİŞTİRİCİ</h3>
+                        <p class="terminal-text mb-2" style="color: var(--cyber-yellow); font-size: 11px;">* Takılı silahın (sağ el) durability'si sınırın altına düşünce, çantadaki yedek silah otomatik takılır. Değişiklikler anında uygulanır.</p>
+                        <label class="cyber-checkbox"><input type="checkbox" id="chkAutoWeapon" class="control-val"><span class="checkmark"></span> RPR GELDİĞİNDE YEDEK SİLAHI TAK</label>
+                        <div class="form-group mt-2">
+                            <label>DAYANIKLILIK (DURABILITY) SINIRI</label>
+                            <input type="text" inputmode="numeric" id="txtWeaponDurabilityLimit" class="cyber-input control-val" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>YEDEK SİLAH ID (ÇANTADAKİ)</label>
+                            <input type="text" inputmode="numeric" id="txtTargetWeaponId" class="cyber-input control-val" placeholder="Örn: 111110001">
+                        </div>
+                        <p class="terminal-text mt-1" style="color: var(--cyber-yellow); font-size: 11px;">* Canlı çanta listesinden değiştirmek istediğiniz silahın ID'sini kopyalayıp yukarıya yapıştırın.</p>
+                        <p class="terminal-text mt-2" style="color: var(--cyber-green); font-size: 11px;">✓ Ayarlar otomatik uygulanır — yukarıdaki kutucuğu işaretlemen ve ID/sınır girmen yeterli.</p>
+                    </div>
+
+                    <div class="cyber-card" style="grid-column: 1 / -1;">
+                        <h3 class="cyber-heading">CANLI ENVANTER (INVENTORY)</h3>
+                        <button class="cyber-btn-small mb-2" id="btnRefreshInventory"><i class="fa-solid fa-rotate"></i> Çantayı Yenile</button>
+                        <div class="terminal-container" style="background: #050a0f; border: 1px solid var(--cyber-blue); padding: 10px; height: 350px; overflow-y: auto;">
+                            <table class="cyber-table" style="width: 100%; text-align: left; font-size: 13px;">
+                                <thead>
+                                    <tr style="color: var(--cyber-blue); border-bottom: 1px solid var(--cyber-blue);">
+                                        <th>SLOT</th>
+                                        <th>İTEM ADI</th>
+                                        <th>ID</th>
+                                        <th>ADET</th>
+                                        <th>DURABILITY</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-list">
+                                    <!-- Inventory items will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Jobs & Automation (Faz 3) -->
+            <section id="tab-jobs" class="tab-content">
+                <div class="dashboard-grid">
+                    <div class="cyber-card">
+                        <h3 class="cyber-heading">OTOMASYON MADEN / FISH</h3>
+                        <label class="cyber-checkbox disabled" style="opacity: 0.5;"><input type="checkbox" id="chkAutoMining" class="control-val" disabled><span class="checkmark"></span> OTO MADEN (MINING)</label>
+                        <label class="cyber-checkbox disabled mt-1" style="opacity: 0.5;"><input type="checkbox" id="chkAutoFishing" class="control-val" disabled><span class="checkmark"></span> OTO BALIK (FISHING)</label>
+                        <p class="terminal-text mt-2" style="color: var(--cyber-yellow); font-size: 11px;">* Bu özellik oynadığınız sunucuda şuan için desteklenmemektedir.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-pointerscanner" class="tab-content">
+                <div class="cyber-card">
+                    <h3 class="cyber-heading">POINTER &amp; OFFSET SCANNER</h3>
+                    <p class="terminal-text mb-2" style="color: var(--cyber-yellow); font-size: 11px;">* Dump (KnightOnLine_unpacked.exe + .idc) analizi, sürüm karşılaştırması ve offset doğrulama. DOCProject/Dump altındaki dumpları kullanır.</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                        <button id="psAnalyze" class="cyber-btn primary-btn"><span class="btn-content">DUMP ANALİZ ET</span></button>
+                        <button id="psDiff" class="cyber-btn"><span class="btn-content">İKİ DUMP KARŞILAŞTIR</span></button>
+                        <button id="psValidate" class="cyber-btn"><span class="btn-content">OFFSET DOĞRULA</span></button>
+                        <button id="psTrack" class="cyber-btn"><span class="btn-content">OFFSET TAKİP (2 BUILD)</span></button>
+                        <button id="psDumps" class="cyber-btn"><span class="btn-content">DUMP LİSTELE</span></button>
+                    </div>
+                </div>
+                <div class="cyber-card mt-2">
+                    <h3 class="cyber-heading">ÇIKTI</h3>
+                    <pre id="psOutput" class="terminal-text" style="white-space: pre-wrap; max-height: 520px; overflow:auto; font-size: 11px;">Henüz çalıştırılmadı.</pre>
+                </div>
+                <div class="cyber-card mt-2">
+                    <h3 class="cyber-heading">pointers.json'a YAZ</h3>
+                    <p class="terminal-text mb-2" style="color: var(--cyber-yellow); font-size: 11px;">* Her satır: <b>AD=HEX</b> (örn: KO_PTR_CHR=1105840 — 0x yok, tüm rakamlar). "DUMP ANALİZ ET" sonrası doğrulanan migration'lar buraya otomatik dolar. Gözden geçir, gereksizleri sil/isimleri düzelt, sonra yaz. Botun <b>pointers.json</b>'una (Address.LoadPointers ile aynı dosya) kaydeder.</p>
+                    <textarea id="psApplyText" class="cyber-input" spellcheck="false" style="width:100%; min-height:120px; font-family:monospace; font-size:12px;" placeholder="KO_PTR_CHR=1105840&#10;KO_PTR_PKT=1105914"></textarea>
+                    <button id="psApply" class="cyber-btn primary-btn mt-2"><span class="btn-content">pointers.json'A YAZ</span></button>
+                    <div id="psApplyStatus" class="terminal-text mt-2"></div>
+                </div>
+                <div class="cyber-card mt-2">
+                    <h3 class="cyber-heading">DUMP'TA OFFSET ARA (harici set doğrula)</h3>
+                    <p class="terminal-text mb-2" style="color: var(--cyber-yellow); font-size: 11px;">* Her satır: <b>AD=HEX</b> (örn: <b>KO_OFF_HP=0x6D8</b> veya <b>6D8</b>). Başka bir kullanıcının/buildin offset'lerini yapıştır → her birinin bu dump'taki erişim frekansını görürsün: <b>used</b> = gerçekten kullanılıyor, <b>rare</b> = nadir/şüpheli, <b>absent</b> = bu build'e ait değil. Sadece OKUR, hiçbir şey YAZMAZ. Çıktı yukarıdaki "ÇIKTI" kutusunda görünür.</p>
+                    <textarea id="psQueryText" class="cyber-input" spellcheck="false" style="width:100%; min-height:120px; font-family:monospace; font-size:12px;" placeholder="KO_OFF_HP=0x6D8&#10;KO_OFF_MOVE=0x1014&#10;KO_OFF_MOUSE_X=0x1020"></textarea>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+                        <button id="psQuery" class="cyber-btn"><span class="btn-content">GLOBAL ARA</span></button>
+                        <span style="font-size:11px; color: var(--text-muted);">CHR:</span>
+                        <input id="psBasePtr" class="cyber-input" value="KO_PTR_CHR" spellcheck="false" style="width:150px; height:30px; font-family:monospace; font-size:12px; padding:4px 8px;" title="CHR base pointer adı (pointers.json'dan) ya da doğrudan 0xVA">
+                        <button id="psQueryBase" class="cyber-btn"><span class="btn-content">CHR'DEN ARA</span></button>
+                        <span style="font-size:11px; color: var(--text-muted);">FLDB:</span>
+                        <input id="psFldbPtr" class="cyber-input" value="KO_PTR_FLDB" spellcheck="false" style="width:150px; height:30px; font-family:monospace; font-size:12px; padding:4px 8px;" title="FLDB base pointer adı (pointers.json'dan) ya da doğrudan 0xVA">
+                        <button id="psQueryDual" class="cyber-btn primary-btn"><span class="btn-content">CHR + FLDB ANALİZ</span></button>
+                    </div>
+                    <p class="terminal-text mt-2" style="color: var(--text-muted); font-size: 11px;">* <b>GLOBAL ARA</b>: offset kodda herhangi bir yerde var mı (kaba). <b>CHR'DEN ARA</b>: gerçekten CHR base'inden mi okunuyor. <b>CHR + FLDB ANALİZ</b>: her offset'i iki base'de sınıflandırır → <b>common</b> (oyuncu+mob ortak), <b>chr-only</b> (oyuncuya özel), <b>fldb-only</b> (entity/mob), <b>neither</b> (float/başka struct). Kutulara pointer adı ya da <b>0x01105840</b> gibi doğrudan VA yazabilirsin.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="ps-scanner.js"></script>
+</body>
+</html>
